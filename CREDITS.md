@@ -1,0 +1,14 @@
+# Credits and sources
+
+Independent reconstruction, not a manufacturer publication. The [MIT licence](LICENSE) applies to the project code, not the third-party photographs, video frames, brands or fonts. Obtain permission before redistributing third-party imagery.
+
+- Reused the UI components and styling, inspection controls, CAD studio lighting, cycloidal profiles, lever contact model, hairspring construction and flex, solid representation, kernel routines and tooling from Arkham’s `seiko-7009` project. Dimensions, mounting points and gearing are specific to this reconstruction. The educational exploded-view approach is inspired by [Mechanical Watch](https://ciechanow.ski/mechanical-watch/).
+- [HengChrono ST3600 gallery](https://hengchrono.com/product/st3600-movement/): bridge-side survey and overlay from MST02, dial-side overlay from MST05, upper shock detail from MST02. ZT02 supplied additional dial-side geometry picks. The photos are comparison material, not calibrated workshop measurements.
+- [ST3600 disassembly and reassembly](https://www.youtube.com/watch?v=BPPZxUGQjVA): cropped views of the plate and pallet bridge (08:32), train (16:08) and keyless work (20:50). Projection coefficients and displayed layers are in `src/photo-overlay.js`.
+- ETA SA, *Technical Communication CT 6497-2 FDE 482448 09* (26.11.2014): tooth counts and forms, wheel windows, arbors and the clutch, measured from its line drawings. No drawing is reproduced here.
+- [How to Disassemble the SeaGull St36/3600](https://www.youtube.com/watch?v=rxVhJmZDFO8): mainplate (33:10, 1:00:30), regulator and shock (40:50–42:07), pallet bridge (45:40–47:50) and bare barrel bridge (59:03) overlays, plus the cannon pinion (31:50), crown-wheel sleeve (58:04), centre wheel (59:14) and barrel tooth count (59:15–59:20). [Watch Flow’s ST36 teardown](https://www.youtube.com/watch?v=0K6r8i43KG8): winding direction, removed balance (04:58 and 20:08) and open barrel.
+- [KeepTheTime via Caliber Corner](https://calibercorner.com/seagull-caliber-ty3600/): the 3000 px mounted movement photograph in the Cased overlay.
+- [Andreas Kelz, ST3600 disassembly](https://watch-movements.eu/blog/2016/03/02/zerlegen-eines-uhrwerkes-fuer-anfaenger-seagull-st3600/): exposed click and ring spring, wheel train, pallet fork, keyless components, loose pallet bridge (step 17) and mainplate (steps 24–26).
+- [Tianjin Sea-Gull ST3600 drawing](https://static.wixstatic.com/media/8f14cb_5cd90644b12047168853959487d68bfd~mv2.jpg): plan and exterior dimensions.
+- [Prestige Time dial photograph](https://www.prestigetime.com/images/watches/85/952/pam00111/pam00111.jpg): visual reference for the custom dial layout, numeral stencil, handset and geometric capitals.
+- Elm, Three.js, Vite, Replicad Open CASCADE JS (LGPL-2.1-only), Lucide icons (ISC), Jost, Noto Sans Display and IBM Plex Mono (SIL OFL). Dependencies retain their respective licences. See `elm.json` and `package-lock.json`.

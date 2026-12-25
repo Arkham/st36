@@ -1,0 +1,367 @@
+.masthead h1 {
+  align-items: baseline;
+  font-size: 17px;
+  font-size-adjust: cap-height 0.71;
+}
+.calibre {
+  font-weight: 510;
+  letter-spacing: 0.025em;
+}
+.maker {
+  font-family: Georgia, serif;
+  font-weight: bold;
+  letter-spacing: -0.4px;
+  width: auto;
+}
+#stage {
+  position: absolute;
+  inset: 68px 66px 100px;
+  min-width: 0;
+  min-height: 0;
+}
+#stage watch-stage,
+#labels {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+#stage canvas {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#labels {
+  display: grid;
+  pointer-events: none;
+}
+.tray-mode #stage {
+  inset: 70px 22px 104px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.tray-mode watch-stage {
+  filter: drop-shadow(1px 4px 6px #0008);
+}
+.number {
+  pointer-events: auto;
+  align-items: end;
+  padding: 0 0 4px;
+  box-shadow: 0 0 0 0.5px #ffffff0c;
+  border-radius: 0;
+  touch-action: pan-y;
+}
+.number span {
+  font: 11px var(--mono);
+  background: #12151dd1;
+  border-radius: 4px;
+  padding: 0 5px;
+  color: #c2c7d0;
+  letter-spacing: 0.04em;
+}
+.number:is(:hover, :focus-visible) span {
+  background: var(--gold);
+  color: var(--bg);
+}
+.number:hover {
+  box-shadow: inset 0 0 0 1px #edb76040;
+}
+.overlay-mode #stage {
+  inset: var(--stage-top) 0 var(--stage-bottom);
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.overlay-mode #stage watch-stage {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  position: relative;
+  filter: none;
+  overflow: hidden;
+}
+.part-mode #stage {
+  bottom: 185px;
+}
+#stage {
+  container-type: size;
+}
+.split-mode #labels {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  justify-items: center;
+  pointer-events: none;
+}
+.split-mode #labels::before {
+  content: "";
+  position: absolute;
+  top: 3%;
+  bottom: 3%;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(transparent, #545963, transparent);
+}
+.split-mode #labels span {
+  color: #c9cdd6;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font: 11px var(--mono);
+  padding: 6px 12px;
+  background: #121418ca;
+  border-radius: 6px;
+}
+@container (aspect-ratio < 1) {
+  .split-mode #labels {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .split-mode #labels::before {
+    display: none;
+  }
+}
+.cad-mode #stage {
+  top: 110px;
+  bottom: 154px;
+}
+.cad-mode .paired {
+  width: min(620px, 100%);
+}
+.cad-mode .paired > .control-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 13px;
+  min-height: 45px;
+  padding: 6px 14px;
+}
+.cad-mode .paired .axes {
+  height: 33px;
+  flex: 0 0 168px;
+}
+.cad-mode .control-row input {
+  min-width: 0;
+  flex: 1;
+}
+.cad-mode .note {
+  color: #adb2be;
+}
+.cad-mode .paired .cad-tools {
+  flex: 0 0 208px;
+}
+.cad-mode .paired > .control-row {
+  gap: 8px;
+}
+.cad-mode .stack-row {
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+.cad-mode .stack-row:hover {
+  border-color: var(--gold);
+}
+.cad-lab .probe {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  background: #1c1f25;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #353941;
+}
+.cad-lab .actions {
+  display: flex;
+  gap: 8px;
+}
+.cad-lab .actions button:first-child {
+  flex: 1;
+}
+.kernel-status.collision {
+  color: #ff9088;
+  max-height: 100px;
+  overflow: auto;
+}
+@container stage (max-width: 644px) {
+  .cad-mode .crown-feedback {
+    display: none;
+  }
+  .cad-mode .paired > .control-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cad-mode .paired .cad-tools {
+    flex: 1 0 100%;
+  }
+  .cad-mode .paired .axes {
+    flex: 1 0 136px;
+  }
+  .cad-mode .paired .readout {
+    font-size: 11px;
+  }
+  .cad-mode .control-row input {
+    flex: 1 1 65px;
+  }
+  .cad-mode .paired .segmented button {
+    padding: 0 4px;
+  }
+}
+.cad-mode .level-name:first-letter {
+  text-transform: uppercase;
+}
+.kernel-status {
+  margin: 0 0 10px;
+  text-align: center;
+}
+.cad-footer button {
+  width: 100%;
+}
+.cad-mode .cad-footer a {
+  width: 100%;
+}
+.cad-mode .cad-tabs {
+  padding-block: 12px;
+}
+.cad-mode .stepper {
+  display: flex;
+}
+.cycle-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mesh-mode #stage,
+.mesh-lines {
+  position: absolute;
+  inset: 0;
+}
+.mesh-mode .mesh-lines {
+  z-index: 1;
+}
+.mesh-mode .deck,
+.mesh-mode .tools,
+.mesh-mode .dock {
+  z-index: 2;
+}
+.bench-mode #stage {
+  overflow: visible;
+}
+.bench-mode .cycle-overlay {
+  overflow: visible;
+}
+.bench-mode .phase-badge {
+  pointer-events: none;
+}
+.bench-mode .phases {
+  margin-top: 14px;
+}
+@media (max-width: 850px) {
+  .bench-mode #stage {
+    top: 103px;
+  }
+  .bench-mode .cycle-overlay {
+    display: none;
+  }
+  .cad-mode #stage {
+    top: 105px;
+    bottom: 145px;
+  }
+  .cad-mode .note {
+    display: none;
+  }
+}
+
+.paired {
+  position: relative;
+  width: min(475px, 100%);
+}
+.step-controls {
+  padding: 5px 8px;
+  gap: 12px;
+}
+.step-controls strong {
+  flex: 1;
+  text-align: center;
+  font-weight: 500;
+  font-size: 13px;
+  min-width: 0;
+}
+.part-mode .amount {
+  min-width: 7ch;
+}
+.notes,
+.veil {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+}
+.notes .desc a {
+  color: var(--gold);
+  text-underline-offset: 3px;
+}
+.notes .card {
+  max-height: 90dvh;
+  overflow-y: auto;
+  width: min(88vw, 420px);
+  padding: 24px;
+  z-index: 11;
+}
+.app:has(.notes) .notes .caption {
+  color: var(--gold);
+}
+@media (min-width: 851px) {
+  .construction:not(.tray-mode) #stage {
+    bottom: 148px;
+  }
+  .construction.focus:not(.tray-mode) #stage {
+    bottom: 194px;
+  }
+  .app:not(.focus) .assembly-switch,
+  .app:not(.focus, .cad-mode) .stepper {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .construction:not(.tray-mode, .part-mode) #stage {
+    bottom: 211px;
+  }
+  .part-mode #stage,
+  .focus.part-mode #stage {
+    top: 113px;
+  }
+}
+@media (max-width: 650px) {
+  #stage {
+    inset: 49px 8px 132px;
+  }
+  .tray-mode #stage {
+    inset: 52px 6px 75px;
+  }
+  .part-mode #stage {
+    top: 100px;
+    bottom: 245px;
+  }
+  .masthead h1 {
+    font-size: 14px;
+  }
+  .facts {
+    font-size: 11px;
+  }
+  .step-controls {
+    gap: 6px;
+  }
+  .paired .segmented button {
+    padding: 0 6px;
+  }
+  .tray-mode watch-stage,
+  .tray-mode #labels {
+    min-height: 1570px;
+  }
+}
+@media (min-width: 651px) and (max-height: 710px) {
+  .tray-mode watch-stage,
+  .tray-mode #labels {
+    min-height: 500px;
+  }
+}

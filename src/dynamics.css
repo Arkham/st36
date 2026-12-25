@@ -1,0 +1,64 @@
+.reserve-button {
+  position: absolute;
+  right: 21px;
+  top: 24px;
+  font: 12px var(--mono);
+  color: #c5cbd3;
+  padding: 8px 9px;
+  gap: 10px;
+}
+.reserve-track {
+  display: block;
+  width: 39px;
+  height: 9px;
+  background: #41454d;
+  mask: repeating-linear-gradient(90deg, #000 0px 3px, transparent 3px 5px);
+  transform: skewX(-10deg);
+}
+.reserve-track span {
+  display: block;
+  height: 100%;
+  background: #edbf72;
+}
+.power-panel {
+  margin: 0 0 12px;
+}
+.power-panel input {
+  width: 100%;
+  margin: 2px 0 9px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.power-panel .reserve strong {
+  color: var(--gold);
+}
+.power-panel .spec {
+  height: 26px;
+}
+.power-panel .spec strong {
+  font-size: 12px;
+}
+.app aside:has(.power-panel) .list {
+  overflow-y: auto;
+  min-height: 130px;
+  scrollbar-width: thin;
+  scrollbar-color: #464950 transparent;
+}
+.app aside:has(.power-panel) .details {
+  flex-shrink: 0;
+}
+.app aside:has(.power-panel) .desc {
+  margin-bottom: 4px;
+}
+@media (max-width: 1130px) {
+  .reserve-button {
+    display: none;
+  }
+}
+.energy-note {
+  display: block;
+  color: #969fac;
+  font-size: 11px;
+  line-height: 1.45;
+  margin-top: 5px;
+}

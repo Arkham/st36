@@ -1,0 +1,12 @@
+node_modules/
+dist/
+elm-stuff/
+public/elm.js
+public/st-36.step
+.DS_Store
+/result
+/result-*
+.direnv/
+.env
+.env.*
+npm-debug.log*
